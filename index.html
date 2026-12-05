@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#14213d">
+<title>Анатомия — тренажёр</title>
+<style>
+:root{--bg:#f4f6fa;--card:#fff;--ink:#172033;--muted:#697386;--line:#e4e8f0;--blue:#3157d5;--blue2:#eaf0ff;--green:#168451;--red:#c43c4b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:#14213d;color:#fff;padding:22px max(20px,calc((100% - 1120px)/2));display:flex;justify-content:space-between;align-items:center;gap:16px}
+.brand{font-weight:750;font-size:20px;letter-spacing:.2px}.brand span{color:#9db4ff}
+header small{color:#c4cee4}
+main{max-width:1120px;margin:28px auto;padding:0 20px}
+.top{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:18px;flex-wrap:wrap}
+h1{font-size:clamp(25px,4vw,34px);margin:0 0 4px}.sub{color:var(--muted);margin:0}
+select,button,input{font:inherit;border-radius:12px}
+select{border:1px solid var(--line);background:#fff;padding:11px 14px;color:var(--ink)}
+.layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(290px,.85fr);gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 8px 26px #1c2b4a0a}
+.visual{padding:18px;min-height:500px;display:flex;flex-direction:column}
+.visual-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;color:var(--muted);font-size:14px}
+.figure{flex:1;display:flex;align-items:center;justify-content:center;min-height:390px;background:linear-gradient(180deg,#f9fbff,#f1f4fa);border-radius:15px;overflow:hidden}
+svg{height:min(440px,65vh);width:100%;max-width:560px}
+.body-shape{fill:#e8c5ae;stroke:#9b7568;stroke-width:2}
+.muscle{fill:#c77d70;stroke:#8d514d;stroke-width:1.5;opacity:.88}
+.muscle.dim{fill:#d7a095;opacity:.62}
+.muscle.target{fill:#e9a326;stroke:#9a5c00;stroke-width:2.6;opacity:1}
+.bone{fill:none;stroke:#f6e8d8;stroke-width:7;stroke-linecap:round;opacity:.95}
+.caption{font-size:13px;fill:#654b45}
+.side{padding:24px;display:flex;flex-direction:column}
+.kicker{font-size:13px;color:var(--blue);font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+.question{font-size:22px;font-weight:700;line-height:1.25;margin:8px 0 18px}
+.progress-row{display:flex;justify-content:space-between;color:var(--muted);font-size:14px;margin-bottom:8px}
+.track{height:8px;background:#edf0f6;border-radius:99px;overflow:hidden;margin-bottom:24px}.bar{height:100%;width:0;background:var(--blue);transition:width .2s}
+label{font-weight:650;font-size:14px;margin-bottom:8px}
+input{width:100%;border:1.5px solid #d9deea;padding:14px 15px;outline:none}
+input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #3157d51a}
+.actions{display:flex;gap:10px;margin-top:12px}
+button{border:0;padding:12px 16px;font-weight:700;cursor:pointer}
+.primary{background:var(--blue);color:#fff;flex:1}.secondary{background:var(--blue2);color:var(--blue)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.feedback{margin-top:16px;padding:13px 14px;border-radius:12px;display:none;font-size:14px}
+.feedback.good{display:block;background:#eaf7f0;color:#11683f}.feedback.bad{display:block;background:#fff0f1;color:#a52c3b}
+.meta{margin-top:auto;padding-top:24px;display:flex;gap:10px;flex-wrap:wrap}
+.pill{background:#f1f3f8;color:#596579;border-radius:99px;padding:6px 10px;font-size:12px}
+.footer{margin:18px 2px;color:var(--muted);font-size:13px}
+.summary{display:none;padding:28px;text-align:center}.summary h2{margin-top:0;font-size:28px}.score{font-size:48px;font-weight:800;color:var(--blue);margin:10px}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.visual{min-height:390px}.figure{min-height:300px}svg{height:340px}.side{min-height:390px}main{margin:20px auto}header{padding:17px 20px}}
+</style>
+</head>
+<body>
+<header><div class="brand">АНАТОМИЯ <span>·</span> ТРЕНАЖЁР</div><small>Учись распознавать структуры</small></header>
+<main>
+  <div class="top">
+    <div><h1>Проверка знаний</h1><p class="sub">Посмотри на выделенную мышцу и введи её название.</p></div>
+    <select id="category" aria-label="Категория"><option value="back">Мышцы спины</option></select>
+  </div>
+  <section class="layout" id="quiz">
+    <div class="card visual">
+      <div class="visual-head"><span>Вид сзади · поверхностный слой</span><span id="counter">Вопрос 1</span></div>
+      <div class="figure">
+        <svg viewBox="0 0 420 480" role="img" aria-label="Схематическое изображение мышц спины с выделенной мышцей">
+          <path class="body-shape" d="M168 32 Q210 12 252 32 L273 54 Q310 62 335 92 L365 180 Q372 205 351 218 L326 198 L307 145 Q299 125 284 121 L286 245 Q282 305 300 360 L278 432 Q250 455 210 456 Q170 455 142 432 L120 360 Q138 305 134 245 L136 121 Q121 125 113 145 L94 198 L69 218 Q48 205 55 180 L85 92 Q110 62 147 54 Z"/>
+          <path class="muscle dim" id="trap" d="M170 58 Q210 80 250 58 L279 105 L258 175 L210 235 L162 175 L141 105 Z"/>
+          <path class="muscle dim" id="lat" d="M151 165 L188 205 L210 244 L232 205 L269 165 L286 248 L271 334 L248 373 L210 390 L172 373 L149 334 L134 248 Z"/>
+          <path class="muscle dim" id="levator" d="M165 72 Q177 62 188 78 L203 142 L190 155 L171 112 Z M255 72 Q243 62 232 78 L217 142 L230 155 L249 112 Z"/>
+          <path class="bone" d="M210 78 L210 382 M169 119 L210 145 L251 119 M154 174 L210 200 L266 174"/>
+          <path class="body-shape" d="M192 30 Q210 22 228 30 L228 58 Q210 68 192 58 Z"/>
+          <path class="caption" d="M20 455">Схема для тренировки, не анатомический атлас</path>
+        </svg>
+      </div>
+    </div>
+    <div class="card side">
+      <div class="kicker">Назови структуру</div>
+      <div class="question" id="prompt">Как называется выделенная мышца?</div>
+      <div class="progress-row"><span>Прогресс</span><span id="progressText">0 из 5</span></div>
+      <div class="track"><div class="bar" id="bar"></div></div>
+      <label for="answer">Название мышцы</label>
+      <input id="answer" autocomplete="off" placeholder="Например: трапециевидная мышца">
+      <div class="actions"><button class="primary" id="check">Проверить</button><button class="secondary" id="next" disabled>Далее →</button></div>
+      <div class="feedback" id="feedback" role="status"></div>
+      <div class="meta"><span class="pill">Русские и латинские названия</span><span class="pill">Ответ без вариантов</span><span class="pill">5 вопросов</span></div>
+    </div>
+  </section>
+  <section class="card summary" id="summary"><h2>Тренировка завершена</h2><div class="score" id="score">0/5</div><p id="summaryText"></p><button class="primary" id="restart">Пройти ещё раз</button></section>
+  <p class="footer">Демонстрационная версия: изображения здесь схематические. Для учебного использования лучше заменить их проверенными иллюстрациями из анатомического атласа.</p>
+</main>
+<script>
+const questions = [
+ {id:"trap",ru:"Трапециевидная мышца",la:"musculus trapezius",aliases:["трапециевидная","трапециевидная мышца","musculus trapezius","trapezius"]},
+ {id:"lat",ru:"Широчайшая мышца спины",la:"musculus latissimus dorsi",aliases:["широчайшая мышца спины","широчайшая","musculus latissimus dorsi","latissimus dorsi"]},
+ {id:"levator",ru:"Мышца, поднимающая лопатку",la:"musculus levator scapulae",aliases:["мышца поднимающая лопатку","мышца, поднимающая лопатку","musculus levator scapulae","levator scapulae"]}
+];
+const $=id=>document.getElementById(id);
+let order=[],index=0,score=0,answered=false;
+function normalize(s){return s.toLowerCase().trim().replace(/ё/g,"е").replace(/[.,;:()]/g,"").replace(/\s+/g," ");}
+function start(){order=[...questions].sort(()=>Math.random()-.5);index=0;score=0;$("quiz").style.display="grid";$("summary").style.display="none";render();}
+function render(){
+ const q=order[index];answered=false;
+ document.querySelectorAll(".muscle").forEach(el=>el.classList.remove("target"));
+ $(q.id).classList.add("target");
+ $("counter").textContent=`Вопрос ${index+1}`;
+ $("progressText").textContent=`${index} из ${order.length}`;
+ $("bar").style.width=`${index/order.length*100}%`;
+ $("answer").value="";$("answer").disabled=false;$("answer").focus();
+ $("feedback").className="feedback";$("feedback").textContent="";
+ $("check").disabled=false;$("next").disabled=true;
+}
+function check(){
+ if(answered)return;
+ const q=order[index],a=normalize($("answer").value);
+ if(!a){$("feedback").className="feedback bad";$("feedback").textContent="Введи название мышцы.";return;}
+ const ok=q.aliases.some(x=>normalize(x)===a);
+ if(ok){score++;$("feedback").className="feedback good";$("feedback").textContent="Верно! "+q.ru+" — "+q.la+".";}
+ else{$("feedback").className="feedback bad";$("feedback").textContent="Пока неверно. Правильный ответ: "+q.ru+" ("+q.la+").";}
+ answered=true;$("answer").disabled=true;$("check").disabled=true;$("next").disabled=false;
+}
+function next(){
+ if(!answered)return;
+ index++;
+ if(index>=order.length){$("quiz").style.display="none";$("summary").style.display="block";$("score").textContent=`${score}/${order.length}`;$("summaryText").textContent=score===order.length?"Отличный результат! Все ответы верные.":"Повтори названия мышц и попробуй ещё раз.";return;}
+ render();
+}
+$("check").addEventListener("click",check);
+$("next").addEventListener("click",next);
+$("answer").addEventListener("keydown",e=>{if(e.key==="Enter"){answered?next():check();}});
+$("restart").addEventListener("click",start);
+start();
+</script>
+</body>
+</html>
